@@ -238,12 +238,12 @@ Otherwise, we parse the message and pass it to `processWALData`.
 Now let's go up to the `Next` method, which is the one we expose. Here we run an infinite loop. First, we return ready events:
 
 ```go
-		if len(pcdc.ready) > 0 {
-			event := pcdc.ready[0]
-			pcdc.ready = pcdc.ready[1:]
-
-			return event, nil
-		}
+if len(pcdc.ready) > 0 {
+	event := pcdc.ready[0]
+	pcdc.ready = pcdc.ready[1:]
+	
+	return event, nil
+}
 ```
 
 Then we check whether the context is still alive. This way, the caller of `Next` first receives all events that are already ready. It's something like a graceful shutdown for `PostgresCDC`: before finishing, it hands over everything it has already processed.
